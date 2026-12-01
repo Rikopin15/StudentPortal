@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>National Teachers College Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <link rel="stylesheet" href="{% static 'images.css' %}">
+</head>
+<body>
+  <main class="login">
+
+    <section class="login__panel">
+      <header class="brand">
+        <div class="brand__logo" role="img" aria-label="National Teachers College seal"></div>
+        <h1 class="brand__title">National Teachers College<br>Student Portal</h1>
+      </header>
+
+      <form class="form" id="loginForm" method="post" autocomplete="on">
+        {% csrf_token %}
+
+        <label class="field" for="studentId">
+          <span class="field__label">Student ID</span>
+          <input class="field__input" type="text" id="studentId" name="studentId"
+                 autocomplete="username" required>
+        </label>
+
+        <label class="field" for="password">
+          <span class="field__label">Password</span>
+          <input class="field__input" type="password" id="password" name="password"
+                 autocomplete="current-password" required>
+        </label>
+
+        <button class="btn" type="submit">Login</button>
+      </form>
+
+      <a class="help" href="#">Can’t Sign in?</a>
+    </section>
+
+    <section class="login__hero" aria-hidden="true"></section>
+
+  </main>
+</body>
+</html>

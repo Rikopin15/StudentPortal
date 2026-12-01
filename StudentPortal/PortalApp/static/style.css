@@ -65,3 +65,126 @@ body {
     background-color: #1e1e1e;
     color: aquamarine;
 }
+
+/* ---------- Layout, text & form styles ---------- */
+:root {
+  --blue: #1a0f96;
+  --blue-dark: #140b78;
+  --field-bg: #d9d9d9;
+  --text: #000;
+  --muted: #555;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+/* Split screen: ~36.5% form / rest image (702px of 1920px in Figma) */
+.login {
+  display: grid;
+  grid-template-columns: 36.5% 1fr;
+  min-height: 100vh;
+}
+
+.login__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 72px 70px;
+  background: #fff;
+}
+
+/* Brand */
+.brand { text-align: center; }
+
+.brand__title {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Form */
+.form {
+  width: 100%;
+  margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+}
+
+.field {
+  display: block;
+  height: 60px;
+  padding: 6px 16px 0;
+  background: var(--field-bg);
+  border-radius: 10px;
+  cursor: text;
+  transition: box-shadow .15s ease;
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.field__label {
+  display: block;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.field__input {
+  width: 100%;
+  height: 28px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+}
+
+/* Button */
+.btn {
+  height: 60px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, transform .05s ease;
+}
+
+.btn:hover  { background: var(--blue-dark); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid #8f87ff; outline-offset: 2px; }
+
+/* Help link pinned near the bottom */
+.help {
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+.help:hover { text-decoration: underline; }
+
+/* Mobile: hide photo, full-width form */
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; }
+  .login__hero { display: none; }
+  .login__panel { padding: 48px 24px; }
+  .form { margin-top: 48px; }
+  .help { margin-top: 48px; }
+}
