@@ -1,8 +1,50 @@
+# models.py
 from django.db import models
 
-# Create your models here.
+
+class Student(models.Model):
+    full_name = models.CharField(max_length=100)
+    email = models.EmailField(unique=True)
+    student_number = models.CharField(max_length=9, unique=True)
+    is_enrolled = models.BooleanField(default=False)  # enrolled in the school/term overall
+
+    class Meta:
+        ordering = ["full_name"]
+
+    def __str__(self):
+        return self.full_name
 
 
-class TodoItem(models.Model):
-    title = models.CharField(max_length=200)
-    completed = models.BooleanField(default=False)
+class Subject(models.Model):
+    code = models.CharField(max_length=15, unique=True)   # e.g. NTC_PC13
+    title = models.CharField(max_length=150)
+    units = models.PositiveSmallIntegerField(default=3)
+    capacity = models.PositiveIntegerField(default=40)    # max students per section
+
+    class Meta:
+        ordering = ["code"]
+
+    def __str__(self):
+        return f"{self.code} - {self.title}"
+
+
+class Enrollment(models.Model):
+    STATUS_CHOICES = [
+        ("enrolled", "Enrolled"),
+        ("dropped", "Dropped"),
+    ]
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="enrollments")
+    subject = models.ForeignKey(Subject, on_delete=models.PROTECT, related_name="enrollments")
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="enrolled")
+    date_added = models.DateTimeField(auto_now_add=True)
+    date_dropped = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-date_added"]
+        constraints = [
+            models.UniqueConstraint(fields=["student", "subject"], name="unique_student_subject")
+        ]
+
+    def __str__(self):
+        return f"{self.student} - {self.subject.code} ({self.status})"

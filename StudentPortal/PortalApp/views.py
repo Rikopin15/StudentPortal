@@ -1,12 +1,6 @@
-from django.shortcuts import render, HttpResponse
-from .models import TodoItem
+from django.http import HttpResponse
+from .models import Student, Subject, Enrollment
 
 
-# Create your views here.
 def home(request):
-    return render(request, "home.html")
-
-
-def todos(request):
-    items = Todoitem.objects.all()
-    return render(request, "todos.html", {"todos": items})
+    return HttpResponse("Student Portal")
