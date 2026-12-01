@@ -14,6 +14,7 @@ class Student(models.Model):
     def __str__(self):
         return self.full_name
 
+<<<<<<< HEAD
 
 class Subject(models.Model):
     code = models.CharField(max_length=15, unique=True)   # e.g. NTC_PC13
@@ -48,3 +49,8 @@ class Enrollment(models.Model):
 
     def __str__(self):
         return f"{self.student} - {self.subject.code} ({self.status})"
+=======
+class TodoItem(models.Model):
+    title = models.CharField(max_length=200)
+    completed = models.BooleanField(default=False)
+>>>>>>> d70b67b (Hotfix)
