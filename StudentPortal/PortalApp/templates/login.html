@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="images.css">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <link rel="stylesheet" href="{% static 'images.css' %}">
 </head>
 <body>
   <main class="login">
@@ -19,7 +20,9 @@
         <h1 class="brand__title">National Teachers College<br>Student Portal</h1>
       </header>
 
-      <form class="form" id="loginForm" autocomplete="on">
+      <form class="form" id="loginForm" method="post" autocomplete="on">
+        {% csrf_token %}
+
         <label class="field" for="studentId">
           <span class="field__label">Student ID</span>
           <input class="field__input" type="text" id="studentId" name="studentId"
@@ -41,15 +44,5 @@
     <section class="login__hero" aria-hidden="true"></section>
 
   </main>
-
-  <script>
-    document.getElementById('loginForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const studentId = document.getElementById('studentId').value.trim();
-      const password = document.getElementById('password').value;
-      // TODO: replace with your real login request
-      console.log('Login attempt:', { studentId, password });
-    });
-  </script>
 </body>
 </html>
