@@ -1,0 +1,187 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+}
+
+/* MAIN LAYOUT */
+.login {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* LEFT LOGIN PANEL */
+.login__panel {
+    width: 36%;
+    min-height: 100vh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 40px 35px;
+}
+
+.login__content {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* SCHOOL BRAND */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.brand__logo {
+    width: 140px;
+    height: 140px;
+    background-image: url("../images/logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-bottom: 15px;
+}
+
+.brand__title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111111;
+    margin-bottom: 78px;
+}
+
+/* LOGIN FORM */
+.form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.field {
+    display: block;
+    width: 100%;
+}
+
+.field__label {
+    display: none;
+}
+
+.field__input {
+    width: 100%;
+    height: 52px;
+    padding: 12px 15px;
+    border: none;
+    outline: none;
+    border-radius: 11px;
+    background: #d9d9d9;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333333;
+}
+
+.field__input::placeholder {
+    color: #555555;
+    opacity: 1;
+}
+
+.field__input:focus {
+    background: #eeeeee;
+    outline: 2px solid #25149e;
+}
+
+/* LOGIN BUTTON */
+.btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 11px;
+    background: #25149e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #190d7a;
+}
+
+/* HELP LINK */
+.help {
+    margin-top: auto;
+    padding-top: 50px;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.help:hover {
+    color: #25149e;
+}
+
+/* RIGHT CAMPUS IMAGE */
+.login__hero {
+    width: 64%;
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.50)
+        ),
+        url("../images/school.png");
+
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 768px) {
+    .login__panel {
+        width: 100%;
+        padding: 45px 25px 30px;
+    }
+
+    .login__hero {
+        display: none;
+    }
+
+    .brand__title {
+        margin-bottom: 60px;
+    }
+
+    .login__content {
+        max-width: 480px;
+    }
+}
+
+/* SHORT SCREENS */
+@media (max-height: 700px) and (min-width: 769px) {
+    .login__panel {
+        padding-top: 25px;
+    }
+
+    .brand__logo {
+        width: 110px;
+        height: 110px;
+    }
+
+    .brand__title {
+        margin-bottom: 40px;
+    }
+}

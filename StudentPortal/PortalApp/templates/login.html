@@ -1,48 +1,117 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>National Teachers College Student Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'styles.css' %}">
-  <link rel="stylesheet" href="{% static 'images.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>National Teachers College Student Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body>
-  <main class="login">
 
-    <section class="login__panel">
-      <header class="brand">
-        <div class="brand__logo" role="img" aria-label="National Teachers College seal"></div>
-        <h1 class="brand__title">National Teachers College<br>Student Portal</h1>
-      </header>
+    <main class="login">
 
-      <form class="form" id="loginForm" method="post" autocomplete="on">
-        {% csrf_token %}
+        <!-- LEFT LOGIN PANEL -->
+        <section class="login__panel">
 
-        <label class="field" for="studentId">
-          <span class="field__label">Student ID</span>
-          <input class="field__input" type="text" id="studentId" name="studentId"
-                 autocomplete="username" required>
-        </label>
+            <div class="login__content">
 
-        <label class="field" for="password">
-          <span class="field__label">Password</span>
-          <input class="field__input" type="password" id="password" name="password"
-                 autocomplete="current-password" required>
-        </label>
+                <!-- NTC BRAND -->
+                <header class="brand">
 
-        <button class="btn" type="submit">Login</button>
-      </form>
+                    <div class="brand__logo"
+                         role="img"
+                         aria-label="National Teachers College Logo">
+                    </div>
 
-      <a class="help" href="#">Can’t Sign in?</a>
-    </section>
+                    <h1 class="brand__title">
+                        National Teachers College<br>
+                        Student Portal
+                    </h1>
 
-    <section class="login__hero" aria-hidden="true"></section>
+                </header>
 
-  </main>
+                <!-- LOGIN FORM -->
+                <form class="form"
+                      id="loginForm"
+                      method="post"
+                      action="{% url 'login' %}"
+                      autocomplete="on">
+
+                    {% csrf_token %}
+
+                    <!-- ERROR MESSAGE -->
+                    {% if error %}
+                        <p class="error-message">
+                            {{ error }}
+                        </p>
+                    {% endif %}
+
+                    <!-- STUDENT ID -->
+                    <label class="field" for="studentId">
+
+                        <span class="field__label">Student ID</span>
+
+                        <input
+                            class="field__input"
+                            type="text"
+                            id="studentId"
+                            name="studentId"
+                            placeholder="STUDENT ID"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </label>
+
+                    <!-- PASSWORD -->
+                    <label class="field" for="password">
+
+                        <span class="field__label">Password</span>
+
+                        <input
+                            class="field__input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="PASSWORD"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </label>
+
+                    <!-- LOGIN BUTTON -->
+                    <button class="btn" type="submit">
+                        Login
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- SIGN IN HELP -->
+            <a class="help" href="#">
+                Can’t Sign in?
+            </a>
+
+        </section>
+
+        <!-- RIGHT CAMPUS IMAGE -->
+        <section class="login__hero" aria-hidden="true">
+        </section>
+
+    </main>
+
 </body>
 </html>
