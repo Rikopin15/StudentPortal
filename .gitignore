@@ -1,4 +1,7 @@
-python -m venv venv
-venv\Scripts\activate
-pip install django
-pip freeze > requirements.txt
+venv/
+.venv/
+python/
+__pycache__/
+*.pyc
+db.sqlite3
+.dist/
