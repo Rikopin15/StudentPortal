@@ -1,5 +1,5 @@
-# models.py
 from django.db import models
+from django.contrib.auth.hashers import make_password, check_password
 
 
 class Student(models.Model):
@@ -7,9 +7,16 @@ class Student(models.Model):
     email = models.EmailField(unique=True)
     student_number = models.CharField(max_length=9, unique=True)
     is_enrolled = models.BooleanField(default=False)  # enrolled in the school/term overall
+    password = models.CharField(max_length=128, blank=True)  # stores a hash, not the raw password
 
     class Meta:
         ordering = ["full_name"]
+
+    def set_password(self, raw_password):
+        self.password = make_password(raw_password)
+
+    def check_password(self, raw_password):
+        return bool(self.password) and check_password(raw_password, self.password)
 
     def __str__(self):
         return self.full_name
@@ -48,6 +55,11 @@ class Enrollment(models.Model):
 
     def __str__(self):
         return f"{self.student} - {self.subject.code} ({self.status})"
+
+
 class TodoItem(models.Model):
     title = models.CharField(max_length=200)
     completed = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title

@@ -365,3 +365,69 @@ td {
     height: calc(var(--header-h) + env(safe-area-inset-top));
   }
 }
+
+/* ---------- Enrollment page ---------- */
+.enroll-container {
+  min-height: 0;
+}
+
+.table-container tbody td.empty-row[colspan] {
+  height: auto;
+  padding: 40px 8px;
+  color: #666666;
+  border-bottom: none;
+}
+
+.messages {
+  list-style: none;
+  margin-bottom: 18px;
+}
+
+.message {
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.message.success {
+  background: #e3f4e5;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+}
+
+.message.error {
+  background: #fdeaea;
+  color: #b00020;
+  border: 1px solid #f1a9a9;
+}
+
+.btn-action {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-action:hover {
+  opacity: 0.85;
+}
+
+.btn-add {
+  background: var(--blue);
+}
+
+.btn-drop {
+  background: #b00020;
+}
+
+.btn-action:disabled {
+  background: #999999;
+  cursor: not-allowed;
+  opacity: 1;
+}
