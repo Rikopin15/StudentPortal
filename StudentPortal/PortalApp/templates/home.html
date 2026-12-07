@@ -1,11 +1,10 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>National Teachers College Student Portal</title>
 
@@ -23,7 +22,7 @@
 
         <h1>Portal Main Menu</h1>
 
-        <a href="{% url 'login' %}" class="logout-button" title="Logout">
+        <a href="{% url 'logout' %}" class="logout-button" title="Logout">
             <svg xmlns="http://www.w3.org/2000/svg"
                  width="36"
                  height="36"
@@ -45,33 +44,25 @@
     <nav class="sidebar">
 
         <ul>
-
             <li class="menu-heading">Student Information</li>
 
             <li>
                 <a href="#student-information">Student Master File</a>
             </li>
 
-            <li class="menu-heading enrollment-heading">
-                Enrollment Support
-            </li>
+            <li class="menu-heading enrollment-heading">Enrollment Support</li>
 
             <li>
                 <a href="{% url 'enrollment' %}">Online Enrollment</a>
             </li>
 
             <li>
-                <a href="#advised-subjects">
-                    Certificate of Registration
-                </a>
+                <a href="#advised-subjects">Certificate of Registration</a>
             </li>
 
             <li>
-                <a href="#class-schedule">
-                    Subject Schedule Inquiry
-                </a>
+                <a href="#class-schedule">Subject Schedule Inquiry</a>
             </li>
-
         </ul>
 
     </nav>
@@ -86,37 +77,27 @@
 
                 <div class="detail-row">
                     <strong>Student Number:</strong>
-                    <span>{{ student_number|default:"N/A" }}</span>
+                    <span>{{ student.student_number|default:"N/A" }}</span>
                 </div>
 
                 <div class="detail-row">
                     <strong>Name:</strong>
-                    <span>{{ student_name|default:"N/A" }}</span>
+                    <span>{{ student.full_name|default:"N/A" }}</span>
                 </div>
 
                 <div class="detail-row">
                     <strong>Email:</strong>
-                    <span>{{ student_email|default:"N/A" }}</span>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Gender:</strong>
-                    <span>{{ student_gender|default:"N/A" }}</span>
+                    <span>{{ student.email|default:"N/A" }}</span>
                 </div>
 
             </div>
 
             <!-- ENROLLMENT STATUS -->
             <div class="enrollment-status">
-
                 You are officially enrolled for
-
                 <strong>{{ semester|default:"1st Semester" }}</strong>
-
                 of
-
                 <strong>{{ school_year|default:"2026" }}</strong>
-
             </div>
 
         </section>
@@ -131,9 +112,7 @@
             </h3>
 
             <div class="table-container">
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>MODALITY</th>
@@ -148,9 +127,7 @@
                     </thead>
 
                     <tbody>
-
                         {% for subject in class_schedule %}
-
                         <tr>
                             <td>{{ subject.modality }}</td>
                             <td>{{ subject.class_code }}</td>
@@ -161,19 +138,13 @@
                             <td>{{ subject.days }}</td>
                             <td>{{ subject.room }}</td>
                         </tr>
-
                         {% empty %}
-
                         <tr>
                             <td colspan="8"></td>
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
-
             </div>
 
         </section>
@@ -184,9 +155,7 @@
             <h3 class="advised-title">Advised Subjects</h3>
 
             <div class="table-container advised-container">
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>SUBJECT CODE</th>
@@ -196,27 +165,19 @@
                     </thead>
 
                     <tbody>
-
                         {% for subject in advised_subjects %}
-
                         <tr>
                             <td>{{ subject.subject_code }}</td>
                             <td>{{ subject.description }}</td>
                             <td>{{ subject.units }}</td>
                         </tr>
-
                         {% empty %}
-
                         <tr>
                             <td colspan="3"></td>
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
-
             </div>
 
         </section>

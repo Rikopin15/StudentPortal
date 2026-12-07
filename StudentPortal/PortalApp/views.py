@@ -29,3 +29,7 @@ def enrollment(request):
         "subjects": subjects,
         "enrollments": enrollments,
     })
+
+def logout(request):
+    request.session.flush()
+    return redirect("login")

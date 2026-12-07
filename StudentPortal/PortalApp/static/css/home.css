@@ -1,330 +1,367 @@
+/* ---------- Base ---------- */
+:root {
+  --blue: #20139b;
+  --blue-dark: #15104f;
+  --text: #111111;
+  --border: #333333;
+  --hover-bg: #eeeeff;
+  --status-bg: #d4d68b;
+  --header-h: 85px;
+  --sidebar-w: 272px;
+}
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 105px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
 }
 
 body {
-    font-family: 'Inter', Arial, sans-serif;
-    background: #ffffff;
-    color: #111111;
-    min-height: 100vh;
+  font-family: 'Inter', Arial, sans-serif;
+  background: #ffffff;
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* HEADER */
-
+/* ---------- Header ---------- */
 .top-header {
-    height: 85px;
-    width: 100%;
-    background: #20139b;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-h);
+  width: 100%;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: var(--blue);
+  color: #ffffff;
 }
-
-/* LOGO */
 
 .logo {
-    position: absolute;
-    left: 28px;
-    display: flex;
-    align-items: center;
+  justify-self: start;
+  display: flex;
+  align-items: center;
 }
 
 .logo img {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
 }
-
-/* HEADER TITLE */
 
 .top-header h1 {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 28px;
-    font-weight: 700;
-    color: #ffffff;
-    white-space: nowrap;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
 }
 
-/* LOGOUT BUTTON */
-
 .logout-button {
-    position: absolute;
-    right: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
 .logout-button:hover {
-    opacity: 0.7;
+  opacity: 0.7;
 }
 
-/* SIDEBAR */
-
+/* ---------- Sidebar ---------- */
 .sidebar {
-    position: fixed;
-    top: 85px;
-    left: 0;
-    width: 272px;
-    height: calc(100vh - 85px);
-    background: #ffffff;
-    border-right: 1px solid #555555;
-    padding: 30px 17px;
-    overflow-y: auto;
-    z-index: 900;
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  z-index: 900;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
+  padding: 30px 17px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid #555555;
 }
 
 .sidebar ul {
-    list-style: none;
+  list-style: none;
 }
 
 .sidebar li {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .sidebar .menu-heading {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 7px;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 7px;
 }
 
 .sidebar .enrollment-heading {
-    margin-top: 33px;
+  margin-top: 33px;
 }
 
 .sidebar a {
-    display: block;
-    color: #111111;
-    text-decoration: none;
-    font-size: 16px;
-    padding: 3px 9px;
-    transition: 0.2s ease;
+  display: block;
+  padding: 3px 9px;
+  font-size: 16px;
+  color: var(--text);
+  text-decoration: none;
+  transition: 0.2s ease;
 }
 
 .sidebar a:hover {
-    color: #20139b;
-    background: #eeeeff;
-    border-radius: 4px;
+  color: var(--blue);
+  background: var(--hover-bg);
+  border-radius: 4px;
 }
 
-/* MAIN CONTENT */
-
+/* ---------- Main content ---------- */
 .main-content {
-    margin-left: 272px;
-    padding: 55px 35px 60px 38px;
-    min-height: calc(100vh - 85px);
+  margin-left: var(--sidebar-w);
+  padding: 55px 35px 60px 38px;
+  min-height: calc(100vh - var(--header-h));
 }
 
-/* STUDENT INFORMATION */
-
+/* ---------- Student information ---------- */
 .student-section {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .student-details {
-    margin-bottom: 18px;
+  margin-bottom: 18px;
 }
 
 .detail-row {
-    display: grid;
-    grid-template-columns: 205px 1fr;
-    align-items: center;
-    margin-bottom: 17px;
-    font-size: 16px;
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  align-items: center;
+  margin-bottom: 17px;
+  font-size: 16px;
 }
 
 .detail-row strong {
-    font-size: 17px;
+  font-size: 17px;
 }
-
-/* ENROLLMENT STATUS */
 
 .enrollment-status {
-    background: #d4d68b;
-    width: 100%;
-    min-height: 73px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 15px;
-    font-size: 17px;
-    gap: 4px;
+  width: 100%;
+  min-height: 73px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 17px;
+  text-align: center;
+  background: var(--status-bg);
 }
 
-/* TABLE SECTIONS */
-
+/* ---------- Tables ---------- */
 .table-section {
-    margin-top: 20px;
-    margin-bottom: 45px;
+  margin-top: 20px;
+  margin-bottom: 45px;
 }
 
 .table-section h3 {
-    font-size: 17px;
-    font-weight: normal;
-    margin-bottom: 4px;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: normal;
 }
 
 .table-container {
-    width: 100%;
-    min-height: 468px;
-    border: 1px solid #333333;
-    overflow-x: auto;
+  width: 100%;
+  min-height: 468px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
 }
 
 thead {
-    background: #20139b;
-    color: #ffffff;
+  background: var(--blue);
+  color: #ffffff;
 }
 
 th {
-    height: 53px;
-    padding: 12px 8px;
-    font-size: 16px;
-    font-weight: 700;
-    white-space: nowrap;
+  height: 53px;
+  padding: 12px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 td {
-    padding: 12px 8px;
-    font-size: 15px;
-    border-bottom: 1px solid #dddddd;
+  padding: 12px 8px;
+  font-size: 15px;
+  border-bottom: 1px solid #dddddd;
 }
 
-/* EMPTY TABLE SPACE */
-
+/* Empty-table placeholder row */
 .table-container tbody td[colspan] {
-    height: 410px;
-    border-bottom: none;
+  height: 410px;
+  border-bottom: none;
 }
 
-/* ADVISED SUBJECTS */
-
+/* ---------- Advised subjects ---------- */
 .advised-section {
-    margin-top: 45px;
-    margin-bottom: 35px;
+  margin-top: 45px;
+  margin-bottom: 35px;
 }
 
-.advised-title {
-    color: #15104f;
-    font-size: 17px !important;
-    font-weight: 700 !important;
-    margin-bottom: 10px !important;
+.table-section h3.advised-title {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blue-dark);
 }
 
 .advised-container {
-    min-height: 418px;
+  min-height: 418px;
 }
 
-.advised-container th:nth-child(1) {
-    width: 30%;
+.advised-container th:nth-child(1) { width: 30%; }
+.advised-container th:nth-child(2) { width: 50%; }
+.advised-container th:nth-child(3) { width: 20%; }
+
+/* ---------- Responsive: small laptops ---------- */
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-w: 230px;
+  }
+
+  .main-content {
+    padding: 40px 24px 50px;
+  }
+
+  .top-header h1 {
+    font-size: 24px;
+  }
 }
 
-.advised-container th:nth-child(2) {
-    width: 50%;
-}
-
-.advised-container th:nth-child(3) {
-    width: 20%;
-}
-
-/* RESPONSIVE DESIGN */
-
+/* ---------- Responsive: tablets and phones ---------- */
 @media (max-width: 768px) {
+  :root {
+    --header-h: 70px;
+  }
 
-    .top-header {
-        height: 70px;
-    }
+  .top-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
 
-    .logo {
-        left: 12px;
-    }
+  .logo img {
+    width: 42px;
+    height: 42px;
+  }
 
-    .logo img {
-        width: 42px;
-        height: 42px;
-    }
+  .top-header h1 {
+    font-size: 19px;
+    white-space: normal;
+    line-height: 1.2;
+  }
 
-    .top-header h1 {
-        font-size: 19px;
-    }
+  .logout-button svg {
+    width: 28px;
+    height: 28px;
+  }
 
-    .logout-button {
-        right: 12px;
-    }
+  /* Sidebar becomes a normal block above the content */
+  .sidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #555555;
+  }
 
-    .logout-button svg {
-        width: 28px;
-        height: 28px;
-    }
+  .sidebar .enrollment-heading {
+    margin-top: 18px;
+  }
 
-    .sidebar {
-        position: relative;
-        top: auto;
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid #555555;
-        padding: 15px;
-    }
+  .main-content {
+    margin-left: 0;
+    padding: 25px 15px 40px;
+    min-height: 0;
+  }
 
-    .sidebar .enrollment-heading {
-        margin-top: 18px;
-    }
+  .detail-row {
+    grid-template-columns: 130px 1fr;
+    gap: 8px;
+    font-size: 14px;
+    word-break: break-word;
+  }
 
-    .main-content {
-        margin-left: 0;
-        padding: 25px 15px 40px;
-    }
+  .detail-row strong {
+    font-size: 14px;
+  }
 
-    .detail-row {
-        grid-template-columns: 145px 1fr;
-        font-size: 14px;
-        gap: 8px;
-    }
+  .enrollment-status {
+    font-size: 14px;
+  }
 
-    .detail-row strong {
-        font-size: 14px;
-    }
+  .table-container,
+  .advised-container {
+    min-height: 300px;
+  }
 
-    .enrollment-status {
-        font-size: 14px;
-        text-align: center;
-    }
+  /* Wide tables scroll sideways inside their container */
+  table {
+    min-width: 750px;
+  }
 
-    .table-container {
-        min-height: 300px;
-    }
+  .advised-container table {
+    min-width: 480px;
+  }
 
-    table {
-        min-width: 750px;
-    }
+  .table-container tbody td[colspan] {
+    height: 250px;
+  }
+}
 
-    .table-container tbody td[colspan] {
-        height: 250px;
-    }
+/* ---------- Responsive: small phones ---------- */
+@media (max-width: 480px) {
+  .top-header h1 {
+    font-size: 16px;
+  }
 
+  .logo img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-bottom: 14px;
+  }
+
+  .sidebar a {
+    padding: 8px 9px; /* bigger tap targets */
+  }
+}
+
+/* ---------- Notched phones (needs viewport-fit=cover) ---------- */
+@supports (padding: env(safe-area-inset-top)) {
+  .top-header {
+    padding-top: env(safe-area-inset-top);
+    height: calc(var(--header-h) + env(safe-area-inset-top));
+  }
 }
