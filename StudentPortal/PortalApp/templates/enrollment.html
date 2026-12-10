@@ -20,7 +20,7 @@
             <img src="{% static 'images/logo.png' %}" alt="National Teachers College Logo">
         </div>
 
-        <h1>Online Enrollment</h1>
+        <h1>Portal Main Menu</h1>
 
         <a href="{% url 'logout' %}" class="logout-button" title="Logout">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -70,76 +70,49 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- STUDENT INFORMATION -->
-        <section id="student-information" class="student-section">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
 
-            <div class="student-details">
+        <!-- CLASS SCHEDULE -->
+        <section id="class-schedule" class="table-section schedule-section">
 
-                <div class="detail-row">
-                    <strong>Student Number:</strong>
-                    <span>{{ student.student_number }}</span>
-                </div>
+            <h3 class="section-title">Class Schedule</h3>
 
-                <div class="detail-row">
-                    <strong>Name:</strong>
-                    <span>{{ student.full_name }}</span>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Total Units Enrolled:</strong>
-                    <span>{{ total_units }}</span>
-                </div>
-
-            </div>
-
-            <!-- FEEDBACK MESSAGES -->
-            {% if messages %}
-            <ul class="messages">
-                {% for message in messages %}
-                <li class="message {{ message.tags }}">{{ message }}</li>
-                {% endfor %}
-            </ul>
-            {% endif %}
-
-        </section>
-
-        <!-- ENROLLED SUBJECTS (drop) -->
-        <section id="enrolled-subjects" class="table-section">
-
-            <h3><strong>Enrolled Subjects</strong></h3>
-
-            <div class="table-container enroll-container">
+            <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>SUBJECT CODE</th>
-                            <th>DESCRIPTION</th>
+                            <th>MODALITY</th>
+                            <th>CLASS CODE</th>
+                            <th>SUBJECT</th>
+                            <th>CYCLE</th>
                             <th>UNITS</th>
-                            <th>DATE ADDED</th>
-                            <th>ACTION</th>
+                            <th>TIME</th>
+                            <th>DAYS</th>
+                            <th>ROOM</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        {% for item in enrolled %}
+                        {% for item in schedule %}
                         <tr>
+                            <td>{{ item.subject.modality }}</td>
                             <td>{{ item.subject.code }}</td>
                             <td>{{ item.subject.title }}</td>
+                            <td>{{ item.subject.cycle }}</td>
                             <td>{{ item.subject.units }}</td>
-                            <td>{{ item.date_added|date:"M d, Y" }}</td>
-                            <td>
-                                <form method="post" action="{% url 'enrollment' %}"
-                                      onsubmit="return confirm('Drop {{ item.subject.code }}?');">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="action" value="drop">
-                                    <input type="hidden" name="enrollment_id" value="{{ item.id }}">
-                                    <button type="submit" class="btn-action btn-drop">Drop</button>
-                                </form>
-                            </td>
+                            <td>{{ item.subject.time }}</td>
+                            <td>{{ item.subject.days }}</td>
+                            <td>{{ item.subject.room }}</td>
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="5" class="empty-row">You are not enrolled in any subjects yet.</td>
+                            <td colspan="8"></td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -148,45 +121,89 @@
 
         </section>
 
-        <!-- AVAILABLE SUBJECTS (add) -->
-        <section id="available-subjects" class="table-section advised-section">
+        <!-- PENDING STATUS -->
+        <section id="pending-status" class="table-section pending-section">
 
-            <h3 class="advised-title">Available Subjects</h3>
+            <h3 class="section-title">Pending Status</h3>
 
-            <div class="table-container enroll-container">
+            <div class="table-container pending-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>SUBJECT CODE</th>
-                            <th>DESCRIPTION</th>
+                            <th>MODALITY</th>
+                            <th>CLASS CODE</th>
+                            <th>SUBJECT</th>
+                            <th>CYCLE</th>
                             <th>UNITS</th>
+                            <th>TIME</th>
+                            <th>DAYS</th>
+                            <th>ROOM</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for req in ticket_list %}
+                        <tr>
+                            <td>{{ req.subject.modality }}</td>
+                            <td>{{ req.subject.code }}</td>
+                            <td>
+                                {{ req.subject.title }}
+                                <span class="req-tag req-{{ req.request_type }}">{{ req.get_request_type_display|upper }}</span>
+                            </td>
+                            <td>{{ req.subject.cycle }}</td>
+                            <td>{{ req.subject.units }}</td>
+                            <td>{{ req.subject.time }}</td>
+                            <td>{{ req.subject.days }}</td>
+                            <td>{{ req.subject.room }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8"></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- AVAILABLE SUBJECTS -->
+        <section id="available-subjects" class="table-section available-section">
+
+            <h3 class="section-title">Available Subjects</h3>
+
+            <div class="table-container available-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MODALITY</th>
+                            <th>CLASS CODE</th>
+                            <th>SUBJECT</th>
+                            <th>CYCLE</th>
+                            <th>UNITS</th>
+                            <th>TIME</th>
+                            <th>DAYS</th>
+                            <th>ROOM</th>
                             <th>SLOTS LEFT</th>
-                            <th>ACTION</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         {% for subject in available %}
                         <tr>
+                            <td>{{ subject.modality }}</td>
                             <td>{{ subject.code }}</td>
                             <td>{{ subject.title }}</td>
+                            <td>{{ subject.cycle }}</td>
                             <td>{{ subject.units }}</td>
+                            <td>{{ subject.time }}</td>
+                            <td>{{ subject.days }}</td>
+                            <td>{{ subject.room }}</td>
                             <td>{{ subject.slots_left }}</td>
-                            <td>
-                                <form method="post" action="{% url 'enrollment' %}">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="action" value="add">
-                                    <input type="hidden" name="subject_id" value="{{ subject.id }}">
-                                    <button type="submit" class="btn-action btn-add"
-                                            {% if subject.slots_left <= 0 %}disabled{% endif %}>
-                                        {% if subject.slots_left <= 0 %}Full{% else %}Add{% endif %}
-                                    </button>
-                                </form>
-                            </td>
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="5" class="empty-row">No subjects available to add.</td>
+                            <td colspan="9"></td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -195,7 +212,200 @@
 
         </section>
 
+        <!-- ADD / DROP BUTTONS -->
+        <div class="action-buttons">
+            <button type="button" class="btn-outline btn-outline-add" data-open="add">ADD</button>
+            <button type="button" class="btn-outline btn-outline-drop" data-open="drop">DROP</button>
+        </div>
+
     </main>
+
+    <!-- REQUEST MODAL (subject selection, then reason) -->
+    <div class="modal-overlay" id="requestModal" hidden>
+        <form class="modal-card" id="requestForm" method="post" action="{% url 'enrollment' %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" id="actionInput" value="drop">
+
+            <!-- STEP 1: SELECT SUBJECT -->
+            <section class="modal-step" data-step="1">
+                <h2 class="modal-title" id="step1Title">Select SUBJECT to DROPPED</h2>
+
+                <div class="check-list" data-for="drop">
+                    {% for item in droppable %}
+                    <label class="check-row">
+                        <input type="checkbox" name="subject_ids" value="{{ item.subject.id }}">
+                        <span class="check-box"></span>
+                        <span>{{ item.subject.code }} - {{ item.subject.title }}</span>
+                    </label>
+                    {% empty %}
+                    <p class="modal-empty">No subjects available to drop.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="check-list" data-for="add" hidden>
+                    {% for subject in available %}
+                    <label class="check-row {% if subject.slots_left <= 0 %}is-full{% endif %}">
+                        <input type="checkbox" name="subject_ids" value="{{ subject.id }}"
+                               {% if subject.slots_left <= 0 %}disabled{% endif %}>
+                        <span class="check-box"></span>
+                        <span>{{ subject.code }} - {{ subject.title }}
+                            {% if subject.slots_left <= 0 %}(Full){% endif %}</span>
+                    </label>
+                    {% empty %}
+                    <p class="modal-empty">No subjects available to add.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="modal-nav">
+                    <span></span>
+                    <button type="button" class="nav-btn" id="toStep2" disabled aria-label="Next">
+                        <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 2: REASON -->
+            <section class="modal-step" data-step="2" hidden>
+                <h2 class="modal-title" id="step2Title">Reason of DROPPING the subject</h2>
+
+                <div class="reason-group" data-for="drop">
+                    {% for reason in drop_reasons %}
+                    <label class="check-row">
+                        <input type="radio" name="reason" value="{{ reason }}">
+                        <span class="check-box"></span>
+                        <span>{{ reason }}</span>
+                    </label>
+                    {% endfor %}
+                    <label class="check-row">
+                        <input type="radio" name="reason" value="other">
+                        <span class="check-box"></span>
+                        <span>Other/s (Specify)</span>
+                    </label>
+                    <textarea name="other_text" class="other-text" maxlength="200" disabled></textarea>
+                </div>
+
+                <div class="reason-group" data-for="add" hidden>
+                    {% for reason in add_reasons %}
+                    <label class="check-row">
+                        <input type="radio" name="reason" value="{{ reason }}">
+                        <span class="check-box"></span>
+                        <span>{{ reason }}</span>
+                    </label>
+                    {% endfor %}
+                    <label class="check-row">
+                        <input type="radio" name="reason" value="other">
+                        <span class="check-box"></span>
+                        <span>Other/s (Specify)</span>
+                    </label>
+                    <textarea name="other_text" class="other-text" maxlength="200" disabled></textarea>
+                </div>
+
+                <div class="modal-nav">
+                    <button type="button" class="nav-btn" id="toStep1" aria-label="Back">
+                        <svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+                    </button>
+                    <button type="submit" class="nav-btn" id="sendRequest" disabled aria-label="Send request">
+                        <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+        </form>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    {% if sent %}
+    <div class="modal-overlay" id="sentModal">
+        <div class="modal-card modal-small">
+            <h2 class="modal-title">Request for {{ sent }} a<br>subject has been sent</h2>
+            <p class="modal-text">
+                Check your NTC email or the pending section on the school portal for updates
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+    (function () {
+        var overlay = document.getElementById('requestModal');
+        var form = document.getElementById('requestForm');
+        var actionInput = document.getElementById('actionInput');
+        var step1 = form.querySelector('[data-step="1"]');
+        var step2 = form.querySelector('[data-step="2"]');
+        var toStep2 = document.getElementById('toStep2');
+        var toStep1 = document.getElementById('toStep1');
+        var sendBtn = document.getElementById('sendRequest');
+
+        var TITLES = {
+            drop: ['Select SUBJECT to DROPPED', 'Reason of DROPPING the subject'],
+            add:  ['Select SUBJECT to ADD',     'Reason of ADDING the subject']
+        };
+
+        function toggleGroups(type) {
+            form.querySelectorAll('[data-for]').forEach(function (group) {
+                var on = group.getAttribute('data-for') === type;
+                group.hidden = !on;
+                group.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function (el) {
+                    el.disabled = !on || !!el.closest('.is-full');
+                });
+            });
+        }
+
+        function activeGroup(selector) {
+            return form.querySelector(selector + ':not([hidden])');
+        }
+
+        function refresh() {
+            var list = activeGroup('.check-list');
+            toStep2.disabled = !(list && list.querySelector('input:checked'));
+
+            var group = activeGroup('.reason-group');
+            var text = group.querySelector('textarea');
+            var other = group.querySelector('input[value="other"]');
+            var picked = group.querySelector('input:checked');
+
+            text.disabled = !other.checked;
+            sendBtn.disabled = !picked || (other.checked && !text.value.trim());
+        }
+
+        function showStep(n) {
+            step1.hidden = n !== 1;
+            step2.hidden = n !== 2;
+        }
+
+        function openModal(type) {
+            form.reset();
+            actionInput.value = type;
+            document.getElementById('step1Title').textContent = TITLES[type][0];
+            document.getElementById('step2Title').textContent = TITLES[type][1];
+            toggleGroups(type);
+            showStep(1);
+            refresh();
+            overlay.hidden = false;
+        }
+
+        function closeAll() {
+            overlay.hidden = true;
+            var sent = document.getElementById('sentModal');
+            if (sent) { sent.hidden = true; }
+        }
+
+        document.querySelectorAll('[data-open]').forEach(function (btn) {
+            btn.addEventListener('click', function () { openModal(btn.getAttribute('data-open')); });
+        });
+
+        form.addEventListener('change', refresh);
+        form.addEventListener('input', refresh);
+        toStep2.addEventListener('click', function () { showStep(2); refresh(); });
+        toStep1.addEventListener('click', function () { showStep(1); });
+
+        form.addEventListener('submit', function () { sendBtn.disabled = true; });
+
+        document.querySelectorAll('.modal-overlay').forEach(function (el) {
+            el.addEventListener('click', function (e) { if (e.target === el) { closeAll(); } });
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); } });
+    })();
+    </script>
 
 </body>
 </html>

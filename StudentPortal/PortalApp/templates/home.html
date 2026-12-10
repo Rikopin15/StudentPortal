@@ -127,16 +127,16 @@
                     </thead>
 
                     <tbody>
-                        {% for subject in class_schedule %}
+                        {% for item in schedule %}
                         <tr>
-                            <td>{{ subject.modality }}</td>
-                            <td>{{ subject.class_code }}</td>
-                            <td>{{ subject.subject }}</td>
-                            <td>{{ subject.cycle }}</td>
-                            <td>{{ subject.units }}</td>
-                            <td>{{ subject.time }}</td>
-                            <td>{{ subject.days }}</td>
-                            <td>{{ subject.room }}</td>
+                            <td>{{ item.subject.modality }}</td>
+                            <td>{{ item.subject.code }}</td>
+                            <td>{{ item.subject.title }}</td>
+                            <td>{{ item.subject.cycle }}</td>
+                            <td>{{ item.subject.units }}</td>
+                            <td>{{ item.subject.time }}</td>
+                            <td>{{ item.subject.days }}</td>
+                            <td>{{ item.subject.room }}</td>
                         </tr>
                         {% empty %}
                         <tr>
@@ -165,11 +165,11 @@
                     </thead>
 
                     <tbody>
-                        {% for subject in advised_subjects %}
+                        {% for item in advised %}
                         <tr>
-                            <td>{{ subject.subject_code }}</td>
-                            <td>{{ subject.description }}</td>
-                            <td>{{ subject.units }}</td>
+                            <td>{{ item.subject.code }}</td>
+                            <td>{{ item.subject.title }}</td>
+                            <td>{{ item.subject.units }}</td>
                         </tr>
                         {% empty %}
                         <tr>
