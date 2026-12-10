@@ -1,4 +1,6 @@
 from django.db import models, transaction
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django.contrib.auth.hashers import make_password, check_password
 from django.utils import timezone
 
@@ -30,7 +32,7 @@ class Subject(models.Model):
         ("Hybrid", "Hybrid"),
     ]
 
-    code = models.CharField(max_length=15, unique=True)   # CLASS CODE, e.g. NTC_PC13
+    code = models.CharField(max_length=15, unique=True)   # CLASS CODE, e.g. NTC-IT-002
     title = models.CharField(max_length=150)              # SUBJECT
     units = models.PositiveSmallIntegerField(default=3)
     capacity = models.PositiveIntegerField(default=40)    # max students per section
@@ -68,6 +70,7 @@ class Enrollment(models.Model):
     def __str__(self):
         return f"{self.student} - {self.subject.code} ({self.status})"
 
+
 class AdvisedSubject(models.Model):
     """Subjects the school recommends for a student (shown under Advised Subjects)."""
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="advised")
@@ -80,6 +83,7 @@ class AdvisedSubject(models.Model):
 
     def __str__(self):
         return f"{self.student} - {self.subject.code}"
+
 
 class EnrollmentRequest(models.Model):
     """A ticket sent by a student. It changes nothing until the office approves it."""
@@ -102,8 +106,7 @@ class EnrollmentRequest(models.Model):
     office_remarks = models.CharField(max_length=255, blank=True, default="")
     date_requested = models.DateTimeField(auto_now_add=True)
     date_processed = models.DateTimeField(null=True, blank=True)
-    seen_by_student = models.BooleanField(default=False)  # becomes True after the student has been shown the decision
-    
+    seen_by_student = models.BooleanField(default=False)  # True once the student has been shown the decision
 
     class Meta:
         ordering = ["-date_requested"]
@@ -160,3 +163,25 @@ class TodoItem(models.Model):
 
     def __str__(self):
         return self.title
+
+
+# ---------- Automatic advised subjects ----------
+
+@receiver(post_save, sender=Student)
+def advise_subjects_to_new_student(sender, instance, created, **kwargs):
+    """When a student is created, advise every existing subject to them."""
+    if created:
+        AdvisedSubject.objects.bulk_create(
+            [AdvisedSubject(student=instance, subject=s) for s in Subject.objects.all()],
+            ignore_conflicts=True,
+        )
+
+
+@receiver(post_save, sender=Subject)
+def advise_new_subject_to_students(sender, instance, created, **kwargs):
+    """When a subject is created, advise it to every existing student."""
+    if created:
+        AdvisedSubject.objects.bulk_create(
+            [AdvisedSubject(student=s, subject=instance) for s in Student.objects.all()],
+            ignore_conflicts=True,
+        )
